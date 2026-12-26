@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ── A/D Textura de ruido sutil sobre el fondo negro ──────────────────────── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+}
+
+/* Asegurar que el contenido quede por encima de la textura */
+body > div { position: relative; z-index: 1; }
+
+/* ── Cuadrícula decorativa muy tenue ─────────────────────────────────────── */
+.bg-grid {
+    background-image:
+        linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* ── G Barra de progreso con shimmer ─────────────────────────────────────── */
+@keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+.progress-shimmer {
+    background: linear-gradient(
+        90deg,
+        theme(colors.red.600) 0%,
+        theme(colors.red.400) 40%,
+        theme(colors.red.300) 50%,
+        theme(colors.red.400) 60%,
+        theme(colors.red.600) 100%
+    );
+    background-size: 200% auto;
+    animation: shimmer 1.8s linear infinite;
+}
+
+/* ── B Contador animado ───────────────────────────────────────────────────── */
+@keyframes count-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.counter-animate {
+    animation: count-up 0.6s ease-out forwards;
+}
+
+/* ── 1 Glow radial detrás de la tarjeta principal ────────────────────────── */
+/*
+ * Wrapper con posición relativa que inyecta un radial-gradient rojo muy tenue
+ * detrás del contenido. El pseudo-elemento queda bajo el contenido (z-index -1)
+ * para no interferir con clics ni con la textura de ruido del body.
+ */
+.section-glow {
+    position: relative;
+}
+
+.section-glow::before {
+    content: '';
+    position: absolute;
+    inset: -60px;          /* se extiende más allá del contenedor */
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse 70% 50% at 50% 60%,
+        rgb(220 38 38 / 0.07) 0%,    /* red-600 al 7% en el centro */
+        rgb(220 38 38 / 0.03) 40%,
+        transparent 70%
+    );
+    border-radius: inherit;
+}
+
+/* ── 1 Borde con degradé sutil en la tarjeta de preview ─────────────────── */
+/*
+ * Técnica: el elemento tiene background-clip:padding-box y border transparente.
+ * El ::before rellena el área de borde con un gradiente que va de gris oscuro
+ * a un toque de rojo apenas perceptible, usando background-clip:border-box.
+ *
+ * Uso: añadir la clase .card-gradient-border al div con rounded-2xl border-...
+ * y quitar el border de Tailwind (o dejarlo en transparent).
+ */
+.card-gradient-border {
+    position: relative;
+    border: 1px solid transparent !important;
+    background-clip: padding-box;
+}
+
+.card-gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgb(64 64 64 / 0.8)   0%,    /* neutral-600 suave en esquinas */
+        rgb(38 38 38 / 0.6)  35%,
+        rgb(220 38 38 / 0.25) 65%,   /* toque rojo en la esquina opuesta */
+        rgb(38 38 38 / 0.5)  100%
+    );
+    pointer-events: none;
+}
+
+/* ── 2 Botones con sombra coloreada y elevación en hover ─────────────────── */
+.btn-primary {
+    box-shadow: 0 4px 24px -4px rgb(220 38 38 / 0.35),
+                0 2px 8px  -2px rgb(220 38 38 / 0.20);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-primary:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 32px -4px rgb(220 38 38 / 0.50),
+                0 4px 12px -2px rgb(220 38 38 / 0.30);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    box-shadow: 0 2px 12px -2px rgb(255 255 255 / 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease,
+                border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-secondary:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 20px -4px rgb(255 255 255 / 0.10);
+}
+
+.btn-secondary:active {
+    transform: scale(0.98);
+}
